@@ -8,8 +8,10 @@ const profileUpdateController = require("../ccontroller/ProfileUpdate")
 const SendConnectionRequest = require("../ccontroller/SendConnectionRequest")
 const ResultConnectionRequest = require("../ccontroller/AcceptConnectionRequest")
 const ReceivedConnectionRequest = require("../ccontroller/receivedConnection")
+const PaymentController = require("../ccontroller/PaymentRoute")
 
 const {userAuth} = require("../middleware/auth")
+const { Feed } = require("../ccontroller/Feed")
 // # route
 //   1.  /api/signup
 //   2.  /api/login
@@ -30,6 +32,7 @@ router.put("/profile/update", userAuth, profileUpdateController.ProfileUpdate)
 router.post("/profile/send/request/:status/:id", userAuth, SendConnectionRequest.SendConnectionRequest)
 router.post("/profile/reaction/:status/:id", userAuth, ResultConnectionRequest.ResultRequest)
 router.get("/profile/received/connection", userAuth, ReceivedConnectionRequest.ReceivedConnection)
-
+router.get("/profile/user/feed", userAuth, Feed)
+router.post("/payment/create", userAuth, PaymentController.PaymentController)
 
 module.exports = router
